@@ -457,7 +457,7 @@ async function circleOf(userId: string, prefer?: string | null): Promise<string 
   return (prefer && list.find((c) => c.id === prefer)?.id) || list[0]?.id || null;
 }
 
-/** Today's pick: random among the members who have waited longest since their last turn. */
+/** Today's pick. The database trigger haven.rotate_pick (migration vlog_rotation) overrides it with a fixed rotation in join order. */
 async function ensurePick(convId: string, day: string): Promise<string | null> {
   const [existing] = await sql`select user_id from haven.circle_days where conversation_id = ${convId} and day = ${day}`;
   if (existing) return existing.user_id;
