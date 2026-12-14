@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { addPasskey, isPasskeyCancel, passkeySupported, updateProfile } from '../lib/engine';
+import { addPasskey, enablePush, isPasskeyCancel, passkeySupported, pushSupported, updateProfile } from '../lib/engine';
 import { errorMessage } from '../lib/api';
 import { getState } from '../lib/store';
 import { Button, toast, useAsync } from '../ui/components';
@@ -100,6 +100,50 @@ function UsernameSheet({ close }: { close: () => Promise<void> }) {
             value={name} onInput={(e) => setName((e.target as HTMLInputElement).value.replace(/[^A-Za-z0-9_.@]/g, ''))} onKeyDown={(e) => e.key === 'Enter' && name.trim().length >= 3 && save()} />
         </div>
         <Button onClick={save} loading={busy} disabled={name.trim().replace(/^@/, '').length < 3}>Save</Button>
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ push reminder
+
+const PUSH_REMINDED = 'haven.pushReminded';
+const pushOn = () => { try { return pushSupported() && Notification.permission === 'granted' && localStorage.getItem('haven-push-off') !== '1'; } catch { return false; } };
+
+/** No notifications on this phone: remind at most every two days, so people know when it's their turn. */
+export function maybeAskPush(): boolean {
+  if (!getState().me || pushOn()) return false;
+  try {
+    if (Date.now() - Number(localStorage.getItem(PUSH_REMINDED) || 0) < 2 * 86400000) return false;
+    localStorage.setItem(PUSH_REMINDED, String(Date.now()));
+  } catch { return false; }
+  getNav().present((close) => <PushSheet close={close} />, { variant: 'card' });
+  return true;
+}
+
+function PushSheet({ close }: { close: () => Promise<void> }) {
+  const [busy, run] = useAsync();
+  const blocked = pushSupported() && Notification.permission === 'denied';
+  const turnOn = () => run(async () => {
+    try { localStorage.removeItem('haven-push-off'); } catch { /* fine */ }
+    await enablePush();
+    toast('Notifications are on');
+    await close();
+  });
+  return (
+    <div class="sheet-page">
+      <div class="sheet-header sheet-drag">
+        <button class="nav-button" onClick={() => close()}>Later</button>
+        <strong>Notifications</strong>
+        <span class="nav-button" aria-hidden="true" />
+      </div>
+      <div class="sheet-content">
+        <p class="muted">Turn on notifications so you know when it's your turn to vlog and when friends write to you.</p>
+        {!pushSupported()
+          ? <p class="muted">On iPhone: open Haven from your Home Screen (Share → Add to Home Screen), then turn notifications on.</p>
+          : blocked
+            ? <p class="muted">Notifications are blocked for Haven. Turn them on in your phone's Settings → Notifications → Haven, then open Haven again.</p>
+            : <Button onClick={turnOn} loading={busy}>Turn on notifications</Button>}
       </div>
     </div>
   );

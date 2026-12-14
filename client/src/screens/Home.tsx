@@ -21,7 +21,7 @@ const ChatsPane = memo(() => <ChatsTab />);
 const SettingsPane = memo(() => <SettingsTab />);
 
 import { checkBackupOnStart } from './Backup';
-import { maybeAskPasskey, maybeAskUsername, openPasskeySheet } from './Passkey';
+import { maybeAskPasskey, maybeAskPush, maybeAskUsername, openPasskeySheet } from './Passkey';
 import { maybeAskInstall } from './JoinInvite';
 import { FriendsTab, isPublicConv, loadFriends, useFriendRequests } from './Friends';
 
@@ -95,7 +95,7 @@ export function Home() {
     };
     navigator.serviceWorker?.addEventListener('message', onMessage);
     // After an update: what's new. Otherwise (or later) the backup offer, never on top of another sheet.
-    const timer = setTimeout(() => { if (openLayers() === 0 && !maybeAskInstall() && !maybeAskPasskey() && !maybeAskUsername() && !maybeShowWhatsNew()) checkBackupOnStart(); }, 1800);
+    const timer = setTimeout(() => { if (openLayers() === 0 && !maybeAskInstall() && !maybeAskPasskey() && !maybeAskPush() && !maybeAskUsername() && !maybeShowWhatsNew()) checkBackupOnStart(); }, 1800);
     return () => { clearTimeout(timer); navigator.serviceWorker?.removeEventListener('message', onMessage); };
   }, []);
   const requests = useFriendRequests();

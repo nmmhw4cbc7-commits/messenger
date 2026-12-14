@@ -286,6 +286,11 @@ const DE: Record<string, string> = {
   'Add a friend group': 'Freundesgruppe hinzufügen', 'You can be in up to 10 friend groups.': 'Du kannst in bis zu 10 Freundesgruppen sein.',
   'You can be in several friend groups. Switch or add one with the button next to the bell.': 'Du kannst in mehreren Freundesgruppen sein. Wechseln oder hinzufügen geht mit dem Button neben der Glocke.',
   // Passkeys & usernames
+  'Notifications are on': 'Mitteilungen sind an',
+  "Turn on notifications so you know when it's your turn to vlog and when friends write to you.": 'Schalte Mitteilungen ein, damit du weißt, wann du mit dem Vlog dran bist und wann Freunde dir schreiben.',
+  'On iPhone: open Haven from your Home Screen (Share → Add to Home Screen), then turn notifications on.': 'Auf dem iPhone: Öffne Haven vom Home-Bildschirm (Teilen → Zum Home-Bildschirm), dann Mitteilungen einschalten.',
+  "Notifications are blocked for Haven. Turn them on in your phone's Settings → Notifications → Haven, then open Haven again.": 'Mitteilungen sind für Haven blockiert. Schalte sie in den Einstellungen deines Handys unter Mitteilungen → Haven ein und öffne Haven dann neu.',
+  'Turn on notifications': 'Mitteilungen einschalten',
   'No friends yet. Add people above.': 'Noch keine Freunde. Füge oben Leute hinzu.',
   'like': 'Like', 'likes': 'Likes', 'Like': 'Gefällt mir',
   'Search name or @username': 'Name oder @username suchen',
